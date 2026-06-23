@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ta Roadmap — Formation M22</title>
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg-soft:#111722;
+    --card:#151c2a;
+    --card-2:#1a2334;
+    --line:#243047;
+    --txt:#e8edf5;
+    --txt-soft:#9aa7bd;
+    --accent:#09b1ba;     /* teal Vinted */
+    --accent-2:#22d3a8;   /* emerald */
+    --gold:#e7b75f;
+    --shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 80% -10%,rgba(9,177,186,.12),transparent 60%),
+               radial-gradient(900px 600px at 0% 10%,rgba(34,211,168,.08),transparent 55%),
+               var(--bg);
+    color:var(--txt);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  header{padding:72px 0 36px;text-align:center}
+  .badge{
+    display:inline-block;font-size:13px;letter-spacing:.5px;text-transform:uppercase;
+    color:var(--accent-2);background:rgba(34,211,168,.1);border:1px solid rgba(34,211,168,.25);
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;font-weight:600;
+  }
+  h1{font-size:clamp(30px,6vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:var(--txt-soft);font-size:18px;max-width:560px;margin:18px auto 0}
+
+  /* PROGRESS */
+  .progress-box{max-width:860px;margin:34px auto 0;padding:0 22px}
+  .pbar{height:10px;background:var(--bg-soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px;transition:width .5s ease}
+  .ptext{text-align:center;color:var(--txt-soft);font-size:14px;margin-top:10px}
+  .ptext b{color:var(--txt)}
+
+  /* ROADMAP */
+  .roadmap{padding:40px 0 30px;position:relative}
+  .step{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:26px 26px 26px 80px;margin:18px 0;box-shadow:var(--shadow);
+    transition:border-color .25s,transform .2s;
+  }
+  .step:hover{border-color:rgba(9,177,186,.4);transform:translateY(-2px)}
+  .step.done{border-color:rgba(34,211,168,.5)}
+  .num{
+    position:absolute;left:22px;top:26px;width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;
+    background:linear-gradient(135deg,var(--card-2),#0e1521);border:1px solid var(--line);color:var(--accent-2);
+  }
+  .step.done .num{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#06281f;border-color:transparent}
+  .step h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .step p{color:var(--txt-soft);margin-top:8px;font-size:15.5px}
+  .tag{font-size:12px;color:var(--gold);background:rgba(231,183,95,.1);border:1px solid rgba(231,183,95,.25);padding:3px 10px;border-radius:999px;font-weight:600}
+
+  /* CHECK */
+  .check{display:inline-flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer;user-select:none;color:var(--txt-soft);font-size:14px;font-weight:600}
+  .check input{display:none}
+  .box{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.2s}
+  .check input:checked + .box{background:var(--accent-2);border-color:var(--accent-2)}
+  .box svg{opacity:0;transition:.2s}
+  .check input:checked + .box svg{opacity:1}
+
+  /* VIDEO */
+  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-top:18px;background:#000;border:1px solid var(--line)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--txt-soft);text-align:center;padding:20px}
+
+  /* LINKS / CTA */
+  .links{display:grid;gap:12px;margin-top:20px}
+  .btn{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;text-decoration:none;
+    font-weight:700;font-size:16px;border:1px solid var(--line);background:var(--card-2);color:var(--txt);transition:.2s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+  .btn .ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px}
+  .btn small{display:block;font-weight:500;color:var(--txt-soft);font-size:13px}
+  .btn-wa .ico{background:rgba(37,211,102,.15);color:#25d366}
+  .btn-skool .ico{background:rgba(99,102,241,.15);color:#818cf8}
+  .btn-cal .ico{background:rgba(9,177,186,.15);color:var(--accent)}
+  .btn-cal{background:linear-gradient(135deg,rgba(9,177,186,.18),rgba(34,211,168,.12));border-color:rgba(9,177,186,.4)}
+  .chev{margin-left:auto;color:var(--txt-soft)}
+
+  footer{text-align:center;padding:40px 0 50px;color:var(--txt-soft);font-size:13.5px}
+  footer b{color:var(--accent-2)}
+  .reset{background:none;border:none;color:var(--txt-soft);cursor:pointer;font-size:12px;text-decoration:underline;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">★ Formation M22 · Roadmap</span>
+    <h1>Ta <span>Roadmap</span> de lancement</h1>
+    <p class="sub">Suis ces 4 étapes dans l'ordre. Coche-les au fur et à mesure. Quand tu arrives au bout, tu prends ton appel d'entrée. 🚀</p>
+  </div>
+</header>
+
+<div class="progress-box">
+  <div class="pbar"><div class="pfill" id="pfill"></div></div>
+  <p class="ptext"><b id="pcount">0</b> / 4 étapes complétées</p>
+</div>
+
+<main class="wrap roadmap">
+
+  <!-- ÉTAPE 1 -->
+  <section class="step" id="s1">
+    <div class="num">1</div>
+    <h2>Regarder les vidéos <span class="tag">À faire en 1er</span></h2>
+    <p>Visionne les vidéos de formation en entier avant de passer à la suite. C'est la base : tu comprends le modèle, la méthode et l'état d'esprit.</p>
+
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/5mlxNNmH_sg" title="Vidéo de formation" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" data-step="1" />
+      <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      J'ai regardé toutes les vidéos
+    </label>
+  </section>
+
+  <!-- ÉTAPE 2 -->
+  <section class="step" id="s2">
+    <div class="num">2</div>
+    <h2>Trouver ta niche</h2>
+    <p>Choisis un univers de produits cohérent (déco, accessoires, etc.). Une niche claire = un compte crédible, des ventes plus rapides et un client qui revient.</p>
+    <label class="check">
+      <input type="checkbox" data-step="2" />
+      <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      J'ai défini ma niche
+    </label>
+  </section>
+
+  <!-- ÉTAPE 3 -->
+  <section class="step" id="s3">
+    <div class="num">3</div>
+    <h2>Mettre 3 produits sur Vinted</h2>
+    <p>Publie tes 3 premières annonces : photos propres, titres optimisés, prix calé sur le marché. C'est ta mise en pratique avant l'appel.</p>
+    <label class="check">
+      <input type="checkbox" data-step="3" />
+      <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      J'ai publié mes 3 produits
+    </label>
+  </section>
+
+  <!-- ÉTAPE 4 -->
+  <section class="step" id="s4">
+    <div class="num">4</div>
+    <h2>Prendre ton appel d'entrée <span class="tag">Dernière étape</span></h2>
+    <p>Bravo 👏 Tu es prêt. Rejoins le groupe WhatsApp, accède à la communauté Skool, et réserve ton appel d'entrée juste en dessous.</p>
+
+    <div class="links">
+      <!-- 🔧 Remplace les # par tes vrais liens -->
+      <a class="btn btn-wa" href="https://chat.whatsapp.com/DjMlrJXRfPh26JgaMbwVQF?mode=gi_t" target="_blank" rel="noopener" data-link="whatsapp">
+        <span class="ico">💬</span>
+        <span>Groupe WhatsApp<small>Rejoindre la communauté</small></span>
+        <span class="chev">→</span>
+      </a>
+      <a class="btn btn-skool" href="https://www.skool.com/m22-accopagnement-8097/about" target="_blank" rel="noopener" data-link="skool">
+        <span class="ico">🎓</span>
+        <span>Accès Skool<small>Formation & ressources</small></span>
+        <span class="chev">→</span>
+      </a>
+      <a class="btn btn-cal" href="https://calendly.com/m22rsll/30min" target="_blank" rel="noopener" data-link="calendly">
+        <span class="ico">📅</span>
+        <span>Réserver mon appel d'entrée<small>Choisir un créneau sur Calendly</small></span>
+        <span class="chev">→</span>
+      </a>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" data-step="4" />
+      <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      J'ai réservé mon appel
+    </label>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>Avance à ton rythme — chaque étape te rapproche de ta <b>première vente</b>.</p>
+  <button class="reset" id="reset">Réinitialiser ma progression</button>
+</footer>
+
+<script>
+  // Sauvegarde la progression dans le navigateur
+  const boxes = document.querySelectorAll('.check input');
+  const fill = document.getElementById('pfill');
+  const count = document.getElementById('pcount');
+
+  function refresh(){
+    let done = 0;
+    boxes.forEach(b=>{
+      const step = b.closest('.step');
+      if(b.checked){ done++; step.classList.add('done'); }
+      else step.classList.remove('done');
+    });
+    fill.style.width = (done/boxes.length*100)+'%';
+    count.textContent = done;
+  }
+
+  boxes.forEach(b=>{
+    const key = 'roadmap_step_'+b.dataset.step;
+    b.checked = localStorage.getItem(key) === '1';
+    b.addEventListener('change',()=>{
+      localStorage.setItem(key, b.checked ? '1':'0');
+      refresh();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click',()=>{
+    boxes.forEach(b=>{ b.checked=false; localStorage.removeItem('roadmap_step_'+b.dataset.step); });
+    refresh();
+  });
+
+  refresh();
+</script>
+</body>
+</html>

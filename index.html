@@ -82,6 +82,13 @@
   .cbox{width:21px;height:21px;border-radius:6px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:.2s}
   .check input:checked + .cbox{background:var(--accent-2);border-color:var(--accent-2)}
   .cbox svg{opacity:0;transition:.2s}.check input:checked + .cbox svg{opacity:1}
+  /* étape verrouillée */
+  .rstep.locked{opacity:.45;filter:grayscale(.4)}
+  .rstep.locked .rnum{color:var(--txt-soft)}
+  .rstep.locked .check{cursor:not-allowed;pointer-events:none}
+  .lockmsg{display:none;margin-top:13px;font-size:13px;color:var(--txt-soft);font-weight:600}
+  .rstep.locked .lockmsg{display:block}
+  .rstep.locked .check{display:none}
 
   footer{text-align:center;padding:38px 0 50px;color:var(--txt-soft);font-size:13.5px}
   footer b{color:var(--accent-2)}
@@ -151,6 +158,7 @@
     <div class="rnum">2</div>
     <h3>Faire les tests et exercices de fin de formation</h3>
     <p>Réalise les tests et les exercices de fin de formation pour valider que tu as bien tout assimilé.</p>
+    <div class="lockmsg">🔒 Coche l'étape 1 pour débloquer</div>
     <label class="check"><input type="checkbox" data-step="2" /><span class="cbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>C'est fait</label>
   </div>
 
@@ -159,6 +167,7 @@
     <h3>Trouver ta niche</h3>
     <p>Choisis un univers de produits cohérent pour ton compte.</p>
     <div class="hint">💡 Si tu ne trouves pas : va voir dans la discussion <b>Diamant</b> ou viens en <b>live</b> — il y a plein de fils directeurs de niches.</div>
+    <div class="lockmsg">🔒 Coche l'étape 2 pour débloquer</div>
     <label class="check"><input type="checkbox" data-step="3" /><span class="cbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>C'est fait</label>
   </div>
 
@@ -166,6 +175,7 @@
     <div class="rnum">4</div>
     <h3>Faire tes 3 premiers posts sur Vinted</h3>
     <p>Publie tes 3 premières annonces : photos propres, titres optimisés, prix calé sur le marché.</p>
+    <div class="lockmsg">🔒 Coche l'étape 3 pour débloquer</div>
     <label class="check"><input type="checkbox" data-step="4" /><span class="cbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>C'est fait</label>
   </div>
 
@@ -173,6 +183,7 @@
     <div class="rnum">5</div>
     <h3>Prendre ton appel d'entrée</h3>
     <p>Tu es prêt 👏 Réserve ton appel one-to-one via le bouton Calendly plus haut.</p>
+    <div class="lockmsg">🔒 Coche l'étape 4 pour débloquer</div>
     <label class="check"><input type="checkbox" data-step="5" /><span class="cbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12l4 4L19 6" stroke="#06281f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>C'est fait</label>
   </div>
 </section>
@@ -183,21 +194,41 @@
 </footer>
 
 <script>
-  const boxes = document.querySelectorAll('.check input');
+  const steps = [...document.querySelectorAll('.rstep')];
+  const boxes = steps.map(s=>s.querySelector('input'));
   const fill = document.getElementById('pfill');
   const count = document.getElementById('pcount');
+
+  // charge l'état sauvegardé
+  boxes.forEach(b=>{ b.checked = localStorage.getItem('m22_step_'+b.dataset.step)==='1'; });
+
   function refresh(){
     let done=0;
-    boxes.forEach(b=>{const s=b.closest('.rstep');if(b.checked){done++;s.classList.add('done');}else s.classList.remove('done');});
-    fill.style.width=(done/boxes.length*100)+'%';count.textContent=done;
+    steps.forEach((s,i)=>{
+      const b=boxes[i];
+      const prevDone = i===0 ? true : boxes[i-1].checked;
+      if(prevDone){
+        s.classList.remove('locked'); b.disabled=false;
+      }else{
+        // étape verrouillée : on force le décochage en cascade
+        s.classList.add('locked'); b.disabled=true;
+        if(b.checked){ b.checked=false; localStorage.removeItem('m22_step_'+b.dataset.step); }
+      }
+      if(b.checked){ done++; s.classList.add('done'); } else s.classList.remove('done');
+    });
+    fill.style.width=(done/boxes.length*100)+'%';
+    count.textContent=done;
   }
+
   boxes.forEach(b=>{
-    const key='m22_step_'+b.dataset.step;
-    b.checked=localStorage.getItem(key)==='1';
-    b.addEventListener('change',()=>{localStorage.setItem(key,b.checked?'1':'0');refresh();});
+    b.addEventListener('change',()=>{
+      localStorage.setItem('m22_step_'+b.dataset.step, b.checked?'1':'0');
+      refresh();
+    });
   });
   document.getElementById('reset').addEventListener('click',()=>{
-    boxes.forEach(b=>{b.checked=false;localStorage.removeItem('m22_step_'+b.dataset.step);});refresh();
+    boxes.forEach(b=>{ b.checked=false; localStorage.removeItem('m22_step_'+b.dataset.step); });
+    refresh();
   });
   refresh();
 </script>
